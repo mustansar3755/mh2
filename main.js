@@ -37,3 +37,12 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     if (el.open) gsap.from(el.querySelector("p"), { x: -16, opacity: 0, duration: 0.35 });
   }));
 }
+
+// profile image: path data.js ke profileImage se aata hai
+$("profile").onload = () => {
+  $("profile").hidden = false;
+  if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    gsap.from("#profile", { scale: 0, duration: 0.6, ease: "back.out(2)" });
+};
+$("profile").alt = d.name;
+$("profile").src = d.profileImage;
