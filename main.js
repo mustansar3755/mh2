@@ -39,10 +39,10 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 // profile image: path data.js ke profileImage se aata hai
-$("profile").onload = () => {
-  $("profile").hidden = false;
-  if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-    gsap.from("#profile", { scale: 0, duration: 0.6, ease: "back.out(2)" });
-};
-$("profile").alt = d.name;
-$("profile").src = d.profileImage;
+const photo = $("profile");
+photo.alt = d.name;
+photo.onerror = () => (photo.hidden = true);
+if (d.profileImage) photo.src = d.profileImage;
+else photo.hidden = true;
+if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  gsap.from(photo, { scale: 0.6, duration: 0.6, ease: "back.out(2)" });
