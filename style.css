@@ -25,4 +25,4 @@ a:focus-visible, summary:focus-visible { outline:3px solid var(--yellow); }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } details { transition:none; } }
 #profile { display:block; width:180px; height:180px; object-fit:cover; border-radius:50%; border:5px solid var(--mint); margin-top:70px; }
 #profile[hidden] { display:none; }
-#profile:not([hidden]) + h1 { padding-top:24px; }
+#profile:not([hidden]) + #name { padding-top:24px; }
